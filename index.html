@@ -1,0 +1,55 @@
+
+
+        │ <!DOCTYPE html>
+        │ <html lang="ur" dir="rtl">
+        │ <head>
+        │ <meta charset="UTF-8">
+        │ <meta name="viewport" content="width=device-width, initial-scale=1">
+        │ <title>مدنی کلینک</title>
+        │ <style>
+        │ body{font-family:'Noto Nastaliq Urdu',sans-serif;background:#f3f7f4;margin:0;padding:12px}
+        │ .box{max-width:380px;margin:0 auto}
+        │ .head{background:#1b7a4b;color:#fff;text-align:center;padding:18px;border-radius:12px 12px 0 0}
+        │ .form{background:#fff;padding:16px;border-radius:0 0 12px 12px}
+        │ label{display:block;font-size:14px;margin:10px 0 4px;color:#444}
+        │ input,textarea{width:100%;box-sizing:border-box;padding:10px;font-size:16px;border:1px solid #ccc;border-radius:8px}
+        │ button,a.wa{display:block;width:100%;box-sizing:border-box;text-align:center;background:#1b7a4b;color:#fff;border:0;padding:12px;border-radius:8px;font-size:16px;margin-top:14px;text-decoration:none}
+        │ .tok{background:#e3f3ea;border-radius:8px;padding:14px;text-align:center;margin-top:14px}
+        │ .tok b{font-size:36px;color:#1b7a4b}
+        │ .err{color:#c00;font-size:14px;margin-top:8px}
+        │ </style>
+        │ </head>
+        │ <body>
+        │ <div class="box">
+        │ <div class="head"><div style="font-size:22px">مدنی کلینک</div><div>ڈاکٹر عبدالرحمان</div></div>
+        │ <div class="form">
+        │ <label>مریض کا نام</label><input id="n">
+        │ <label>فون نمبر</label><input id="p" type="tel">
+        │ <label>تاریخ</label><input id="d" type="date">
+        │ <label>مسئلہ</label><textarea id="m" rows="2"></textarea>
+        │ <button onclick="go()">ٹوکن حاصل کریں</button>
+        │ <div id="r"></div>
+        │ </div>
+        │ </div>
+        │ <script>
+        │ var LIMIT=30;
+        │ var DOCTOR_NUMBER='923706921578';
+        │ function go(){
+        │  var n=document.getElementById('n').value.trim();
+        │  var p=document.getElementById('p').value.trim();
+        │  var d=document.getElementById('d').value;
+        │  var m=document.getElementById('m').value.trim();
+        │  var r=document.getElementById('r');
+        │  if(!n||!p||!d||!m){r.innerHTML='<div class="err">براہ کرم سب خانے بھریں</div>';return;}
+        │  var key='tok_'+d;
+        │  var c=parseInt(localStorage.getItem(key)||'0');
+        │  if(c>=LIMIT){r.innerHTML='<div class="err">اس دن کے ٹوکن مکمل ہو چکے ہیں</div>';return;}
+        │  c++;localStorage.setItem(key,c);
+        │  var msg='السلام علیکم ڈاکٹر صاحب، مریض: '+n+'، فون: '+p+'، ٹوکن نمبر: '+c+'، تاریخ: '+d+'، مسئلہ: '+m;
+        │  var u='https://wa.me/'+DOCTOR_NUMBER+'?text='+encodeURIComponent(msg);
+        │  r.innerHTML='<div class="tok">آپ کا ٹوکن نمبر<br><b>'+c+'</b></div><a class="wa" href="'+u+'" target="_blank">واٹس ایپ پر پیغام بھیجیں</a>';
+        │ }
+        │ </script>
+        │ </body>
+        │ </html>
+        │ 
